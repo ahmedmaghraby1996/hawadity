@@ -1,0 +1,11 @@
+{
+  "name": "حواديتي",
+  "short_name": "حواديتي",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fff4dc",
+  "theme_color": "#ff8a3d",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

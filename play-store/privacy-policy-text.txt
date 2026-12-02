@@ -1,0 +1,35 @@
+سياسة الخصوصية — حواديتي
+
+آخر تحديث: ٣٠ نوفمبر ٢٠٢٦
+
+الخلاصة
+
+حواديتي تطبيق حكايات للأطفال. التطبيق مش بيجمع أي بيانات شخصية، ومش بيبعت أي حاجة لأي سيرفر، ومفيهوش إعلانات ولا أدوات تتبّع ولا تحليلات.
+
+البيانات اللي بتفضل على الجهاز بس
+
+عشان التطبيق يشتغل، بيحفظ على الموبايل نفسه فقط: اسم الطفل وشكل شخصيته، النجوم والتقدّم في الحكايات، الرسومات والحكايات اللي الطفل أو الأهل عملوها، والتسجيلات الصوتية اللي الأهل سجّلوها. البيانات دي مش بتتبعت لأي مكان، وبتتمسح لو التطبيق اتمسح أو بيانات التطبيق اتمسحت من الإعدادات. الأهل يقدروا كمان يمسحوها من «للأهل» جوه التطبيق.
+
+الميكروفون
+
+التطبيق بيطلب إذن الميكروفون لحاجتين بس: لعبة «انفخ البالونة»، وتسجيل الأهل للحكايات بصوتهم. الصوت بيتعالج على الجهاز ومش بيترفع ولا بيتبعت لأي حد.
+
+الكاميرا والصور
+
+في «ارسم ولوّن» الطفل يقدر يصوّر حاجة أو يختار صورة عشان تتحول لرسمة يلوّنها. التحويل بيحصل على الموبايل نفسه، والصورة الأصلية مش بتتحفظ ولا بتترفع ولا بتتبعت لأي مكان. اللي بيتحفظ على الجهاز هو الرسمة بس، والأهل يقدروا يمسحوها.
+
+المشاركة
+
+لو الأهل حبوا يبعتوا شهادة أو رسمة، التطبيق بيفتح قايمة المشاركة بتاعة الموبايل بعد سؤال للكبار، والأهل هما اللي بيختاروا يبعتوها لمين. التطبيق نفسه مش بيبعت حاجة.
+
+الأطفال
+
+التطبيق معمول للأطفال من ٣ لـ ٨ سنين، ومتصمم إنه ما يجمعش أي معلومات عنهم. مفيش حسابات، ولا دردشة، ولا روابط لبرّه التطبيق من غير سؤال للكبار.
+
+التواصل
+
+لأي سؤال عن الخصوصية: maghrabya014@gmail.com
+
+Privacy Policy (English summary)
+
+Hawadity is a children's story app. It does not collect, store on servers, or share any personal data. It has no ads, no analytics and no third-party tracking SDKs. The child's name, avatar, progress, drawings, created stories and parent voice recordings are saved only on the device and are never transmitted. The microphone is used only for the "blow the balloon" game and for parents recording stories; audio is processed on the device and never uploaded. A photo taken or picked in "Draw & Color" is turned into a coloring page on the device; the photo itself is never saved, uploaded or shared. Sharing a certificate or drawing happens only through the device's share sheet after a parental check. Contact: maghrabya014@gmail.com

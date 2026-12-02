@@ -1,0 +1,21 @@
+# secrets / signing
+*.jks
+*.keystore
+keystore.properties
+local.properties
+.env
+# build outputs
+*.apk
+*.aab
+**/build/
+**/.gradle/
+mobile/node_modules/
+node_modules/
+mobile/android/app/src/main/assets/public/
+# scratch / test
+_test_bot.js
+samples*/
+audio_old/
+nanobanana-output/
+__pycache__/
+*.pyc

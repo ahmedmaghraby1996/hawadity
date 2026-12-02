@@ -1,0 +1,10 @@
+{
+  "appId": "com.hawadity.app",
+  "appName": "حواديتي",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#fff4dc",
+    "adjustMarginsForEdgeToEdge": "force"
+  }
+}

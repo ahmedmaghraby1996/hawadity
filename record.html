@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تسجيل الأصوات</title>
+<style>
+:root{--bg:#fff4dc;--ink:#3a2a1a;--or:#ff8a3d;--gr:#46b36b;--rd:#e5484d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,sans-serif;font-weight:600}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{margin:6px 0;color:#d96a1f}
+.tips{background:#fff;border-radius:16px;padding:12px 16px;line-height:1.8}
+.bar{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:3;display:flex;align-items:center;gap:10px}
+.prog{flex:1;height:14px;background:#e3d6bd;border-radius:9px;overflow:hidden}.prog i{display:block;height:100%;background:var(--gr);width:0;transition:width .3s}
+.sec{margin:18px 0 6px;font-size:1.05rem;color:#8a6a40}
+.card{background:#fff;border-radius:16px;padding:12px 14px;margin:8px 0;border:3px solid transparent}
+.card.cur{border-color:var(--or)}
+.card.done{background:#eefaf1}
+.txt{font-size:1.35rem;line-height:1.7}
+.row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:8px 16px;color:#fff;background:var(--or);cursor:pointer}
+button.rec{background:var(--rd)}button.ok{background:var(--gr)}button.gh{background:#cfc6b8;color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+.st{font-size:.95rem;color:#7a6a55}
+.pill{font-size:.8rem;padding:2px 8px;border-radius:9px;background:#ffe9d2;margin-inline-start:6px}
+.err{background:#ffe1e1;border-radius:12px;padding:10px;margin:10px 0;display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>🎙️ سجّل أصوات الحكاية</h1>
+<div class="tips">
+  <b>نصايح سريعة:</b> مكان هادي، الموبايل أو المايك قريب منك (شبر ونص)، اقرا بنبرة <b>مبتسمة ودافئة</b> كأنك بتحكي لطفل، وسيب نص ثانية سكوت قبل وبعد الجملة.
+  كل مقطع قصير، وتقدر تعيده في أي وقت. الأسماء تتقال لوحدها بوضوح.
+</div>
+<div class="err" id="err"></div>
+<div class="bar"><div class="prog"><i id="pg"></i></div><b id="cnt">0 / 0</b></div>
+<div id="list"></div>
+</main>
+<script>
+/* المقاطع (المفتاح = النص بالظبط زي ما القصة بتطلبه) */
+const SECTIONS=[
+ ['مقاطع الشاشات',[
+  'أهلاً يا بطل، يلا نحكي حكاية',
+  'وجه مريم وعمر كمان! عدّ معانا الأصحاب: اضغط على كل واحد.',
+  'واحد، اتنين، تلاتة! تلاتة أصحاب بيلعبوا بكورة واحدة.',
+  'واحد','اتنين','تلاتة']],
+ ['الأسماء (كل اسم لوحده بوضوح)',['عمر','سلمى','ياسين','ليلى','آدم','نور']],
+ ['الصفحة 1',[
+  'في يوم حلو أوي،',
+  'نزل الجنينة، ومعاه كورة جديدة. قال: يا سلام على الكورة دي!',
+  'نزلت الجنينة، ومعاها كورة جديدة. قالت: يا سلام على الكورة دي!']],
+ ['الصفحة 2',[
+  'وفجأة،',
+  'شاف صاحبه يوسف قاعد لوحده. يوسف كان بيبص على الكورة وهو زعلان.',
+  'شافت صاحبه يوسف قاعد لوحده. يوسف كان بيبص على الكورة وهو زعلان.']],
+ ['الصفحة 3 (سحب الكورة)',[
+  'ساعد',
+  'اسحب الكورة وادّيها ليوسف.',
+  'برافو! يوسف فرحان أوي، وقال: تسلم إيدك يا']],
+ ['الصفحة 4 (الاختيار)',[
+  'دلوقتي',
+  'بيفكر... هيعمل إيه؟',
+  'بتفكر... هتعمل إيه؟',
+  'لعب لوحده... وحسّ إن اللعب من غير صاحب مش حلو. تعالى نجرّب تاني!',
+  'لعبت لوحدها... وحسّت إن اللعب من غير صاحب مش حلو. تعالى نجرّب تاني!',
+  'هيعمل إيه','هتعمل إيه','فكّر تاني.',
+  'قال: تعالى يا صاحبي نلعب سوا! ويوسف ضحك من قلبه وقال: يلا بينا!',
+  'قالت: تعالى يا صاحبي نلعب سوا! ويوسف ضحك من قلبه وقال: يلا بينا!']],
+ ['النهاية',[
+  'زي ما بنقول: إيد واحدة ما تصقفش! لما بنشارك، بنفرح كلنا.',
+  'خد نجمة المشاركة!',
+  'خدت نجمة المشاركة!']]
+];
+const NOTE={'ساعد':'(قبل الاسم)','دلوقتي':'(قبل الاسم)','هيعمل إيه':'(قبل الاسم)','هتعمل إيه':'(قبل الاسم)','وفجأة،':'(قبل الاسم)','في يوم حلو أوي،':'(قبل الاسم)','يا':'',
+ 'برافو! يوسف فرحان أوي، وقال: تسلم إيدك يا':'(بعدها بييجي الاسم)','خد نجمة المشاركة!':'(ولد، بعد الاسم)','خدت نجمة المشاركة!':'(بنت، بعد الاسم)'};
+const ALL=SECTIONS.flatMap(s=>s[1]);
+let M={};            // مفتاح -> اسم الملف
+let cur=0,rec=null,chunks=[],stream=null,audio=null;
+const $=s=>document.querySelector(s);
+const err=m=>{const e=$('#err');e.style.display='block';e.textContent=m};
+
+async function loadManifest(){try{const r=await fetch('voice/manifest.json',{cache:'no-store'});if(r.ok)M=await r.json()}catch(e){}}
+function render(){
+  let i=0;
+  $('#list').innerHTML=SECTIONS.map(([t,arr])=>`<div class="sec">${t}</div>`+arr.map(k=>{
+    const id=i++;const d=!!M[k];
+    return `<div class="card ${d?'done':''} ${id===cur?'cur':''}" id="c${id}" data-i="${id}">
+      <div class="txt">${k}${NOTE[k]?`<span class="pill">${NOTE[k]}</span>`:''}</div>
+      <div class="row">
+        <button class="rec" data-a="rec">⏺ سجّل</button>
+        <button class="gh" data-a="play" ${d?'':'disabled'}>▶ اسمع</button>
+        <span class="st">${d?'✔ اتسجّل':''}</span>
+      </div></div>`}).join('')).join('');
+  const done=ALL.filter(k=>M[k]).length;
+  $('#cnt').textContent=done+' / '+ALL.length;$('#pg').style.width=done/ALL.length*100+'%';
+  document.querySelectorAll('.card').forEach(c=>c.onclick=e=>{
+    const id=+c.dataset.i;const a=e.target.dataset.a;
+    if(!a){cur=id;render();return}
+    cur=id;if(a==='rec')toggleRec(id,c);else if(a==='play')play(id);
+  });
+}
+function play(i){
+  if(audio)audio.pause();
+  audio=new Audio('voice/'+M[ALL[i]]+'?t='+Date.now());audio.play();
+}
+async function toggleRec(i,card){
+  if(rec&&rec.state==='recording'){rec.stop();return}
+  try{stream=stream||await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}
+  catch(e){err('مقدرتش أفتح المايك. اسمح للمتصفح بالمايك (الصفحة لازم تتفتح من http://localhost:8765/record.html).');return}
+  chunks=[];rec=new MediaRecorder(stream);
+  rec.ondataavailable=e=>chunks.push(e.data);
+  rec.onstop=async()=>{
+    const blob=new Blob(chunks,{type:rec.mimeType||'audio/webm'});
+    const ext=(rec.mimeType||'').includes('mp4')?'m4a':'webm';
+    const fn=`c${String(i).padStart(2,'0')}.${ext}`;
+    try{
+      let r=await fetch('voice/'+fn,{method:'PUT',body:blob});if(!r.ok)throw 0;
+      M[ALL[i]]=fn;
+      r=await fetch('voice/manifest.json',{method:'PUT',body:JSON.stringify(M)});if(!r.ok)throw 0;
+    }catch(e){err('فشل الحفظ. اتأكد إن السيرفر شغّال (serve.py).');}
+    cur=Math.min(i+1,ALL.length-1);render();
+  };
+  rec.start();
+  card.querySelector('[data-a=rec]').textContent='⏹ وقّف';
+  card.querySelector('.st').textContent='🔴 بيسجّل... اتكلم دلوقتي';
+}
+loadManifest().then(()=>{cur=Math.max(0,ALL.findIndex(k=>!M[k]));render()});
+</script>
+</body>
+</html>
